@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA VI Radio Tracklists</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Kanit:ital,wght@0,500;0,600;1,600;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a sunset cruise down Ocean Drive. Loud colour, tidy list underneath.
+   IDEA: the in-car radio. Pick a station on the dial strip and its playlist rolls out.
+   PICTURE: a Vice City sunset band (sun, water stripes, palm silhouettes) over the dial.
+   COLOUR and TYPE: hot pink, aqua and sunset orange on deep dusk purple (sand by day). Yellowtail script, Kanit, Inter.
+   LAYOUT: sunset header, then a sticky dial strip (a sticky left column of stations from 1100px up), a toolbar and the tracklist. Sources and caveats at the end. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff3ea,#150a26);--panel:light-dark(#ffffff,#21103a);--ink:light-dark(#2a0f3a,#fbeaff);
+ --muted:light-dark(#7a5a86,#c7a9d9);--line:light-dark(#f1d3e3,#3a2158);
+ --pink:#ff2a6d;--aqua:light-dark(#0a9fb0,#05d9e8);--sun:#ff9e3d;--sp:light-dark(#128a43,#1ed760);--yt:light-dark(#d4001c,#ff1f3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:root{--maxw:1240px;--pad:clamp(16px,4vw,56px)}
+@media(min-width:1600px){:root{--maxw:1480px}}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+header{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#2b0b4a 0%,#7a1c74 38%,#ff2a6d 66%,#ff9e3d 100%)}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:relative;padding-block:clamp(28px,5vw,56px) clamp(34px,6vw,72px)}
+h1{margin:0;font:400 clamp(44px,7vw,80px)/1 Yellowtail,cursive;text-shadow:0 3px 0 rgba(60,0,60,.35),0 0 24px rgba(255,42,109,.55)}
+.sub{margin:10px 0 0;font:600 clamp(17px,2vw,20px)/1.3 Kanit,sans-serif;max-width:36em;text-shadow:0 1px 6px rgba(60,0,60,.5)}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stats span{background:rgba(20,4,40,.42);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.dial{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.dial .scroll{display:flex;gap:8px;overflow-x:auto;padding:12px var(--pad);max-width:var(--maxw);margin:0 auto;scrollbar-width:thin}
+.dial h2{display:none}
+main{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+@media(min-width:1100px){
+ .shell{display:grid;grid-template-columns:clamp(230px,20vw,280px) minmax(0,1fr);gap:clamp(24px,3vw,44px);max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+ .dial{top:0;align-self:start;max-height:100vh;overflow-y:auto;overscroll-behavior:contain;background:none;backdrop-filter:none;border:0;padding:22px 4px 24px 0;scrollbar-width:thin}
+ .dial h2{display:block;margin:0 0 10px 4px;font:600 13px/1.2 Kanit,sans-serif;letter-spacing:.02em;color:var(--muted)}
+ .dial .scroll{flex-direction:column;gap:6px;overflow:visible;padding:0 2px;max-width:none;margin:0}
+ .dial .chip{width:100%;min-height:44px;font-size:15px;text-align:left}
+ .dial .chip b{margin-left:auto;padding-left:8px}
+ main{padding:0;margin:0;max-width:none}
+ .tools{position:sticky;top:0;z-index:4;background:var(--bg);padding:16px 0 12px;border-bottom:1px solid var(--line)}
+}
+.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px/1.1 Kanit,sans-serif;cursor:pointer}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.chip b{font:500 13px Inter,sans-serif;color:var(--muted)}
+.chip[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 20%,var(--panel))}
+.chip:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0 6px}
+.tools input,.tools select{font:16px Inter,sans-serif;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);padding:0 14px}
+.tools input{flex:1 1 260px}
+.tools select{flex:0 1 240px}
+.count{color:var(--muted);font-size:14px;margin-left:auto;white-space:nowrap}
+.st{margin:26px 0 8px;padding:18px 20px;border-radius:18px;background:linear-gradient(110deg,color-mix(in srgb,var(--c) 26%,var(--panel)),var(--panel) 70%);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line))}
+.st h2{margin:0;font:400 clamp(32px,4vw,44px)/1.05 Yellowtail,cursive;color:var(--ink);text-wrap:balance}
+.st p{margin:4px 0 0;color:var(--muted)}
+.st .note{color:var(--ink);font-size:15px;margin-top:8px}
+ol{list-style:none;margin:0;padding:0}
+li.t{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+li.t:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.n{color:var(--muted);font:500 14px Kanit,sans-serif;text-align:right}
+.tt{font-weight:600;overflow-wrap:anywhere}
+.ar{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.btns{display:flex;gap:8px}
+/* Spotify icon: official green mark on pure black only, at least 21px, with clear space of half its height around it (Spotify Design & Branding Guidelines). */
+.svc{position:relative;display:inline-flex;align-items:center;gap:11px;min-height:44px;padding:0 18px 0 11px;border-radius:999px;font:600 15px Kanit,sans-serif;text-decoration:none;white-space:nowrap;border:1.5px solid transparent}
+.svc .sp-ico{flex:none;width:22px;height:22px;display:block}
+.svc em{font-style:normal}
+.svc.sp{background:#000;color:#fff}
+a.svc.sp:hover{box-shadow:0 0 0 2px var(--c,var(--pink))}
+.svc.off{padding:0 14px;background:transparent;border:1.5px dashed var(--line);color:var(--muted);cursor:help;font-weight:500}
+.svc.off::after{content:attr(data-tip);position:absolute;right:0;bottom:calc(100% + 8px);width:max-content;max-width:220px;white-space:normal;padding:8px 10px;border-radius:10px;background:var(--ink);color:var(--bg);font:500 13px/1.35 Inter,sans-serif;opacity:0;pointer-events:none;transform:translateY(4px);transition:.15s;z-index:3}
+.svc.off:hover::after,.svc.off:focus-visible::after,.svc.off.show::after{opacity:1;transform:none}
+.ver{font-size:14px}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted);padding-bottom:6px}
+.legend>span{display:inline-flex;align-items:center;gap:6px}
+footer{margin-top:48px;padding:36px 0 56px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--pink) 5%,var(--bg))}
+footer h3{font:600 22px/1.2 Kanit,sans-serif;margin:0 0 10px}
+footer p,footer li{max-width:70ch;color:var(--muted)}
+footer li{margin:6px 0}
+footer a{color:var(--aqua)}
+.legal{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.legal h3{font-size:17px;margin-bottom:8px}
+.legal p{font-size:13.5px;line-height:1.55;margin:0 0 8px}
+@media(max-width:600px){li.t{grid-template-columns:2em minmax(0,1fr) auto}.svc.sp{padding:0 11px;gap:0}.svc.sp em{display:none}.count{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.sun{animation:pulse 6s ease-in-out infinite}@keyframes pulse{50%{opacity:.82}}}
+</style>
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ff4f7b"/></linearGradient>
+   <clipPath id="sc"><rect x="0" y="0" width="1200" height="236"/></clipPath>
+   <g id="palm"><path d="M0 0 C6 -60 14 -120 30 -170" stroke="#1d0630" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <g fill="#1d0630" transform="translate(30 -170)">
+     <path d="M0 0 C-30 -20 -70 -18 -100 6 C-66 -6 -36 -4 0 0Z"/><path d="M0 0 C30 -26 76 -24 104 4 C68 -10 34 -8 0 0Z"/>
+     <path d="M0 0 C-14 -36 -46 -58 -78 -56 C-44 -44 -22 -26 0 0Z"/><path d="M0 0 C18 -38 52 -56 82 -50 C48 -40 24 -24 0 0Z"/>
+     <path d="M0 0 C-36 6 -66 34 -74 64 C-54 36 -30 18 0 0Z"/><path d="M0 0 C34 4 66 30 76 60 C54 34 30 16 0 0Z"/></g></g>
+  </defs>
+  <g clip-path="url(#sc)"><circle class="sun" cx="860" cy="236" r="120" fill="url(#sg)"/>
+   <g fill="#2b0b4a" opacity=".55"><rect x="700" y="160" width="320" height="7"/><rect x="700" y="182" width="320" height="10"/><rect x="700" y="206" width="320" height="13"/></g></g>
+  <rect x="0" y="236" width="1200" height="64" fill="#1a0b3a"/>
+  <g stroke="#05d9e8" stroke-width="3" opacity=".7"><path d="M720 252h280M760 268h200M800 284h120"/></g>
+  <use href="#palm" transform="translate(1040 300) scale(1.15)"/><use href="#palm" transform="translate(1120 300) scale(.85) scale(-1 1)"/>
+  <use href="#palm" transform="translate(70 300) scale(.9) scale(-1 1)"/>
+ </svg>
+ <div class="wrap hero">
+  <h1>Leonida Airwaves</h1>
+  <p class="sub">Every GTA VI radio station's tracklist, with a Spotify link for every song we could find.</p>
+  <div class="stats" id="stats"></div>
+ </div>
+</header>
+<div class="shell">
+<nav class="dial" aria-label="Stations"><h2>Stations</h2><div class="scroll" id="dial"></div></nav>
+<main>
+ <div class="tools">
+  <input id="q" type="search" placeholder="Search songs or artists" aria-label="Search songs or artists" autocomplete="off">
+  <select id="conf" aria-label="Filter by availability">
+   <option value="0">All songs</option>
+   <option value="sp">Exact Spotify link</option>
+   <option value="none">Not found on Spotify</option>
+  </select>
+  <span class="count" id="count"></span>
+ </div>
+  <div id="list"></div>
+</main>
+</div>
+<footer><div class="wrap">
+ <h3>About this list</h3>
+ <ul>
+  <li>Rockstar hasn't published official station tracklists. This list was compiled from public reporting in the first week after the November 19, 2026 launch, so expect changes.</li>
+  <li>Every Play button opens that exact track on Spotify. "Not found" means we couldn't find a confident match for that song on Spotify yet.</li>
+  <li>Spotify links go straight to the track, with no tracking or account details in them.</li>
+  <li>WKTT (The Richard Bastion Show) and The Wipe are talk stations with no music, so they aren't listed.</li>
+ </ul>
+ <p class="ver">Version <b id="ver"></b> · Updated <span id="upd"></span></p>
+ <section class="legal" aria-labelledby="legal-h">
+  <h3 id="legal-h">Credits and trademarks</h3>
+  <p>Leonida Airwaves is an unofficial fan project. It isn't affiliated with, sponsored by or endorsed by Rockstar Games or Take-Two Interactive.</p>
+  <p>Grand Theft Auto VI is developed and published by Rockstar Games. Grand Theft Auto, Grand Theft Auto VI, GTA, Rockstar Games and their logos are trademarks of Take-Two Interactive Software, Inc. Leonida, Vice City, the radio station names and all other in-game content belong to Rockstar Games and Take-Two Interactive. They're named here only to identify the game's soundtrack.</p>
+  <p>All songs, recordings, song titles and artist names belong to their respective artists, songwriters, publishers and record labels. No music is hosted on this page.</p>
+  <p>Spotify and the Spotify logo are trademarks of Spotify AB. This site isn't affiliated with or endorsed by Spotify.</p>
+ </section>
+</div></footer>
+<script>
+{
+const DATA = /*DATA*/;
+const ST = DATA.stations, TR = DATA.tracks;
+const byName = Object.fromEntries(ST.map(s => [s.name, s]));
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const fold = s => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
+TR.forEach((t, i) => { t.i = i; t.f = fold(t.a + ' ' + t.t); });
+document.getElementById('ver').textContent = DATA.version;
+document.getElementById('upd').textContent = DATA.updated;
+const nSp = TR.filter(t => t.sp).length, nQ = TR.filter(t => t.q).length;
+document.getElementById('stats').innerHTML = [`${TR.length} songs`, `${ST.length} stations`, `${nSp} linked to the exact track`, ...(nQ ? [`${nQ} still being matched`] : []), DATA.version].map(s => `<span>${esc(s)}</span>`).join('');
+
+const dial = document.getElementById('dial');
+dial.innerHTML = `<button class="chip" data-s="all" style="--c:var(--pink)"><i></i>All stations <b>${TR.length}</b></button>` +
+  ST.map(s => `<button class="chip" data-s="${esc(slug(s.name))}" style="--c:${esc(s.color)}"><i></i>${esc(s.name)} <b>${s.count}</b></button>`).join('');
+
+const q = document.getElementById('q'), conf = document.getElementById('conf'), list = document.getElementById('list'), count = document.getElementById('count');
+let cur = 'all';
+const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch(e){} } };
+
+const SPOTIFY_ICON = '<svg class="sp-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1ED760" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';
+const SVC = { sp: ['Spotify', id => 'https://open.spotify.com/track/' + id] };
+function btn(k, t){
+  const [nm, url] = SVC[k], id = t[k];
+  if (id && /^[\w-]+$/.test(id)) return `<a class="svc ${k}" href="${esc(url(id))}" target="_blank" rel="noopener noreferrer" aria-label="Play ${esc(t.t)} on ${nm}" title="Play on ${nm}">${SPOTIFY_ICON}<em>Play</em></a>`;
+  return `<span class="svc ${k} off" role="button" tabindex="0" aria-disabled="true" data-tip="Couldn't find this song on ${nm}." aria-label="${nm}: couldn't find this song">Not found</span>`;
+}
+function row(t, n){
+  const s = byName[t.s];
+  return `<li class="t" style="--c:${esc(s.color)}"><span class="n">${n}</span>
+  <div><div class="tt">${esc(t.t)}</div><div class="ar">${esc(t.a)}</div></div>
+  <span class="btns">${btn('sp', t)}</span></li>`;
+}
+function header(s){
+  return `<section class="st" style="--c:${esc(s.color)}" id="st-${esc(slug(s.name))}"><h2>${esc(s.name)}</h2>
+  <p>${esc(s.genre)} · ${s.hosts === 'Unknown' ? 'Host not listed' : 'Hosted by ' + esc(s.hosts)}</p>${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}</section>`;
+}
+function render(){
+  const term = fold(q.value.trim()), c = conf.value;
+  const ok = t => (!term || t.f.includes(term)) && (c === '0' || (c === 'none' ? !t.sp && !t.q : !!t[c]));
+  const stations = cur === 'all' ? ST : ST.filter(s => slug(s.name) === cur);
+  let html = '', shown = 0;
+  for (const s of stations){
+    const ts = TR.filter(t => t.s === s.name && ok(t));
+    if (!ts.length && cur === 'all') continue;
+    shown += ts.length;
+    html += header(s) + (ts.length ? `<ol>${ts.map((t, k) => row(t, k + 1)).join('')}</ol>` : '<p class="empty">No songs on this station match.</p>');
+  }
+  list.innerHTML = html || '<p class="empty">No songs match. Try a shorter search.</p>';
+  count.textContent = `${shown} song${shown === 1 ? '' : 's'} shown`;
+  for (const b of dial.children) b.setAttribute('aria-pressed', b.dataset.s === cur);
+}
+function pick(s, scroll){
+  cur = s; store.set('gta6-station', s);
+  if (location.hash.slice(1) !== s) history.replaceState(null, '', s === 'all' ? location.pathname : '#' + s);
+  render();
+  if (scroll) showChip(s);
+}
+list.addEventListener('click', e => { const o = e.target.closest('.svc.off'); document.querySelectorAll('.svc.off.show').forEach(x => x !== o && x.classList.remove('show')); if (o) o.classList.toggle('show'); });
+const side = matchMedia('(min-width:1100px)');
+function showChip(s){
+  // Bring the active station into view inside the station list only, never by scrolling the page.
+  const b = dial.querySelector(`[data-s="${CSS.escape(s)}"]`); if (!b) return;
+  const br = b.getBoundingClientRect();
+  if (side.matches){ const box = dial.parentElement, r = box.getBoundingClientRect(); box.scrollTop += br.top - r.top - box.clientHeight / 2 + br.height / 2; }
+  else { const r = dial.getBoundingClientRect(); dial.scrollLeft += br.left - r.left - dial.clientWidth / 2 + br.width / 2; }
+}
+side.addEventListener?.('change', () => showChip(cur));
+dial.addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  pick(b.dataset.s);
+  const offset = (side.matches ? document.querySelector('.tools').offsetHeight : dial.parentElement.offsetHeight) + 12;
+  const top = list.getBoundingClientRect().top + scrollY - offset;
+  window.scrollTo({top, behavior: 'smooth'});
+});
+q.addEventListener('input', render);
+conf.addEventListener('change', () => { store.set('gta6-conf', conf.value); render(); });
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== cur && dial.querySelector(`[data-s="${CSS.escape(h)}"]`)) pick(h, true); });
+const valid = s => s && dial.querySelector(`[data-s="${CSS.escape(s)}"]`);
+const start = location.hash.slice(1) || store.get('gta6-station');
+conf.value = store.get('gta6-conf') || '0';
+pick(valid(start) ? start : 'all', true);
+}
+</script>
+</body>
+</html>
