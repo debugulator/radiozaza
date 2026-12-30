@@ -1,0 +1,198 @@
+@font-face {
+  font-family: Overpass;
+  src: url(/fonts/overpass-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --dark: #141d30;
+  --lilac: #b79bff;
+  --text: #e8edf6;
+  --soft: #a9b6cd;
+  /* Height of the ZA-ZA line. The rest of the logo is sized from it. */
+  --t: min(25.8vw, 34vh);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background: var(--dark);
+  color: var(--text);
+  font-family: Overpass, "Segoe UI", system-ui, sans-serif;
+}
+
+p {
+  margin: 0;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The Radio Za-Za section. It's lit by default. signal.js adds "off" when the signal dies. */
+.sky {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(var(--t) * 0.12);
+  margin: 0;
+  padding: clamp(36px, 7vh, 76px) 0 clamp(36px, 6vh, 64px) max(0px, calc(6.4vw - var(--t) * 0.245));
+  overflow: hidden;
+  background: var(--lilac);
+  color: var(--dark);
+  transition:
+    background 0.1s,
+    color 0.1s;
+}
+
+.sky.off {
+  background: var(--dark);
+  color: var(--lilac);
+}
+
+.radio {
+  display: block;
+  height: calc(var(--t) * 0.37);
+  width: calc(var(--t) * 1.804);
+  margin-left: calc(var(--t) * 0.249);
+  fill: currentColor;
+}
+
+.signal {
+  display: block;
+  flex: none;
+  height: var(--t);
+  width: calc(var(--t) * 3.879);
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 34;
+  stroke-linejoin: round;
+}
+
+/* The Dead Air section */
+main {
+  padding: clamp(40px, 6.6vh, 84px) 6.4% calc(clamp(24px, 4vh, 40px) + env(safe-area-inset-bottom));
+}
+
+.show {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.show > * {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.logo {
+  display: block;
+  max-width: 520px;
+  height: auto;
+}
+
+.pitch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.pitch p {
+  font-size: clamp(21px, 2.1vw, 27px);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 4px 30px 0;
+  border-radius: 5px;
+  background: var(--lilac);
+  color: var(--dark);
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--text);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+
+footer {
+  margin-top: clamp(32px, 5vh, 60px);
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Page not found */
+.lost main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 24px;
+}
+
+.lost h1 {
+  width: 100%;
+  margin: 0;
+  font-size: clamp(38px, 6.4vw, 84px);
+  font-weight: 800;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* The flat line */
+.lost h1::after {
+  content: "";
+  display: block;
+  height: clamp(10px, 1.4vw, 18px);
+  margin: clamp(28px, 4vw, 48px) -10vw 12px;
+  background: var(--lilac);
+}
+
+.lost p {
+  font-size: clamp(19px, 1.8vw, 23px);
+  line-height: 1.4;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --t: 30.3vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky {
+    transition: none;
+  }
+}

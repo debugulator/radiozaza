@@ -1,35 +1,32 @@
-# Radio Za-Za!
+# Radio Za-Za
 
-Every radio station's tracklist from Leonida, with a Spotify link for every song we could find. Live at **[radiozaza.com](https://radiozaza.com)**.
+The homepage at **[radiozaza.com](https://radiozaza.com)**. It introduces [Dead Air](https://deadair.radiozaza.com), a live world map of conflict, disasters and internet outages, which has [its own repo](https://github.com/debugulator/deadair).
 
-Unofficial fan project. Not affiliated with Rockstar Games, Take-Two Interactive or Spotify. No music is hosted here.
+## How it works
 
-## How the site is built
+A static page with no build step, no outside requests and no tracking. Everything is in `site/`:
 
 ```
-src/data.json               every station and song (one song per line)
-src/pause.template.html     homepage, the pause-menu design   -> radiozaza.com/
-src/classic.template.html   the original design              -> radiozaza.com/classic/
-assets/                     blurred background images
-scripts/build.py            checks the data, then puts it into the templates and writes _site/
-scripts/make_bg.py          rebuilds assets/ from the three cover images
+index.html     the homepage
+404.html       shown for any address that doesn't exist
+style.css      how both pages look
+signal.js      moves the ZA-ZA line on computers with a mouse
+dead-air.svg   the Dead Air logo
+icon.svg       browser tab icon (icon-180.png is for home screens)
+share.png      the picture shown when someone shares the link
+fonts/         Overpass, under the SIL Open Font License
 ```
 
-Each push to `main` runs `scripts/build.py` in GitHub Actions and publishes `_site/` to GitHub Pages. It goes live in about a minute.
+The page opens lit. After about two seconds the signal dies, and hovering the top section brings it back. The timings are at the top of `signal.js`. Phones, tablets and anyone who asks their device for less motion get the still, lit page.
 
-## Updating songs
+Each push to `main` publishes `site/` to GitHub Pages in about a minute.
 
-Edit `src/data.json`. Each song is one line:
+## Preview it locally
 
-```json
-{"s": "Vice City FM", "a": "Talk Talk", "t": "Talk Talk", "id": 456, "sp": "6Vipnok4Hf5xpH6eJaxvr0"}
+```
+python3 -m http.server -d site
 ```
 
-- `s`: the station. It must match a station name exactly.
-- `a`, `t`: the artist and the title.
-- `id`: a unique number. For a new song, use the next free one.
-- `sp`: the Spotify track id (the part after `open.spotify.com/track/`). Leave it out if the song isn't on Spotify.
+## The song list
 
-Bump `version` and `updated` at the top of the file, then commit. The build stops with a clear error if a song has an unknown station, a duplicate id or a malformed Spotify id. Station song counts are worked out automatically.
-
-To preview locally, run `python3 scripts/build.py`, then `python3 -m http.server -d _site`.
+This address used to hold a radio station song list. It's kept in the `archive/song-list` branch.

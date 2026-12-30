@@ -1,8 +1,4 @@
-_site/
-__pycache__/
-*.pyc
+.DS_Store
 .env
 .env.*
 *.secret
-# original cover art stays out of the repo; only the blurred backgrounds are committed
-covers/
